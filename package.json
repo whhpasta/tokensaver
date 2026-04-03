@@ -1,0 +1,32 @@
+{
+  "name": "tokensaver",
+  "version": "1.0.0",
+  "description": "A CLI tool for optimizing token usage in multi-turn conversations",
+  "main": "src/index.js",
+  "bin": {
+    "tokensaver": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "llm",
+    "cli",
+    "conversation",
+    "token",
+    "optimization"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.82.0",
+    "axios": "^1.14.0",
+    "commander": "^14.0.3",
+    "dotenv": "^17.4.0",
+    "fs-extra": "^11.3.4",
+    "json5": "^2.2.3",
+    "openai": "^6.33.0",
+    "uuid": "^13.0.0"
+  }
+}

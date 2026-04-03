@@ -1,0 +1,71 @@
+const fs = require('fs-extra');
+const path = require('path');
+
+const CONFIG_DIR = path.join(process.env.HOME || process.env.USERPROFILE, '.tokensaver');
+const CONFIG_FILE = path.join(CONFIG_DIR, 'config.json');
+const DEFAULT_CONFIG = {
+  windowSize: 3,
+  summarize: true,
+  model: 'openai',
+  openai: {
+    apiKey: process.env.OPENAI_API_KEY,
+    model: process.env.OPENAI_MODEL || 'gpt-3.5-turbo'
+  },
+  anthropic: {
+    apiKey: process.env.ANTHROPIC_API_KEY,
+    model: process.env.ANTHROPIC_MODEL || 'claude-3-sonnet-20240229'
+  },
+  deepseek: {
+    apiKey: process.env.DEEPSEEK_API_KEY,
+    model: process.env.DEEPSEEK_MODEL || 'deepseek-chat'
+  },
+  ollama: {
+    host: process.env.OLLAMA_HOST || 'http://localhost:11434',
+    model: process.env.OLLAMA_MODEL || 'llama3'
+  },
+  minimax: {
+    apiKey: process.env.MINIMAX_API_KEY,
+    model: process.env.MINIMAX_MODEL || 'abab5-chat'
+  }
+};
+
+let config = null;
+
+function ensureConfigDir() {
+  if (!fs.existsSync(CONFIG_DIR)) {
+    fs.mkdirSync(CONFIG_DIR, { recursive: true });
+  }
+}
+
+function loadConfig() {
+  ensureConfigDir();
+  if (config) return config;
+  
+  try {
+    if (fs.existsSync(CONFIG_FILE)) {
+      const savedConfig = fs.readJSONSync(CONFIG_FILE);
+      config = { ...DEFAULT_CONFIG, ...savedConfig };
+    } else {
+      config = DEFAULT_CONFIG;
+      saveConfig();
+    }
+  } catch (error) {
+    console.error('Error loading config:', error.message);
+    config = DEFAULT_CONFIG;
+  }
+  return config;
+}
+
+function saveConfig() {
+  ensureConfigDir();
+  fs.writeJSONSync(CONFIG_FILE, config, { spaces: 2 });
+}
+
+function getConfig() {
+  return loadConfig();
+}
+
+module.exports = {
+  getConfig,
+  saveConfig
+};
