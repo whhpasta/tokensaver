@@ -26,6 +26,22 @@ const DEFAULT_CONFIG = {
   minimax: {
     apiKey: process.env.MINIMAX_API_KEY,
     model: process.env.MINIMAX_MODEL || 'abab5-chat'
+  },
+  kimi: {
+    apiKey: process.env.KIMI_API_KEY,
+    model: process.env.KIMI_MODEL || 'kimi'
+  },
+  qwen: {
+    apiKey: process.env.QWEN_API_KEY,
+    model: process.env.QWEN_MODEL || 'qwen-plus'
+  },
+ ERNIE: {
+    apiKey: process.env.ERNIE_API_KEY,
+    model: process.env.ERNIE_MODEL || 'ERNIE-Bot-4'
+  },
+  zhipu: {
+    apiKey: process.env.ZHIPU_API_KEY,
+    model: process.env.ZHIPU_MODEL || 'glm-4'
   }
 };
 

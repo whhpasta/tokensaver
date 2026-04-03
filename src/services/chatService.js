@@ -115,6 +115,14 @@ async function callAI(context, config) {
       return callOllama(context, config);
     case 'minimax':
       return callMinimax(context, config);
+    case 'kimi':
+      return callKimi(context, config);
+    case 'qwen':
+      return callQwen(context, config);
+    case 'ERNIE':
+      return callERNIE(context, config);
+    case 'zhipu':
+      return callZhipu(context, config);
     case 'openai':
     default:
       return callOpenAI(context, config);
@@ -188,6 +196,84 @@ async function callMinimax(context, config) {
   }, {
     headers: {
       'Authorization': `Bearer ${config.minimax.apiKey}`,
+      'Content-Type': 'application/json'
+    }
+  });
+  
+  return response.data.choices[0].message.content;
+}
+
+async function callKimi(context, config) {
+  const axios = require('axios');
+  
+  const response = await axios.post('https://api.moonshot.cn/v1/chat/completions', {
+    model: config.kimi.model,
+    messages: [{ role: 'user', content: context }],
+    temperature: 0.7,
+    max_tokens: 1024
+  }, {
+    headers: {
+      'Authorization': `Bearer ${config.kimi.apiKey}`,
+      'Content-Type': 'application/json'
+    }
+  });
+  
+  return response.data.choices[0].message.content;
+}
+
+async function callQwen(context, config) {
+  const axios = require('axios');
+  
+  const response = await axios.post('https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation', {
+    model: config.qwen.model,
+    input: {
+      messages: [{ role: 'user', content: context }]
+    },
+    parameters: {
+      temperature: 0.7,
+      max_tokens: 1024
+    }
+  }, {
+    headers: {
+      'Authorization': `Bearer ${config.qwen.apiKey}`,
+      'Content-Type': 'application/json'
+    }
+  });
+  
+  return response.data.output.text;
+}
+
+async function callERNIE(context, config) {
+  const axios = require('axios');
+  
+  const response = await axios.post('https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/completions', {
+    model: config.ERNIE.model,
+    messages: [{ role: 'user', content: context }],
+    temperature: 0.7,
+    max_tokens: 1024
+  }, {
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    params: {
+      access_token: config.ERNIE.apiKey
+    }
+  });
+  
+  return response.data.result;
+}
+
+async function callZhipu(context, config) {
+  const axios = require('axios');
+  
+  const response = await axios.post('https://open.bigmodel.cn/api/paas/v4/chat/completions', {
+    model: config.zhipu.model,
+    messages: [{ role: 'user', content: context }],
+    temperature: 0.7,
+    max_tokens: 1024
+  }, {
+    headers: {
+      'Authorization': `Bearer ${config.zhipu.apiKey}`,
       'Content-Type': 'application/json'
     }
   });

@@ -6,7 +6,7 @@
 
 - **智能记忆管理**：自动执行滑动窗口、历史总结、关键事实提取
 - **多轮对话优化**：将长对话的 Token 消耗降低 50%~80%
-- **多后端支持**：支持 OpenAI、Anthropic、DeepSeek、Minimax 和本地 Ollama
+- **多后端支持**：支持 OpenAI、Anthropic、DeepSeek、Minimax、Kimi、千问、文心一言、智谱AI 和本地 Ollama
 - **会话持久化**：自动保存对话历史和关键记忆
 - **Token 节省报告**：实时显示 Token 节省情况
 - **开箱即用**：简单的命令行界面，无需复杂配置
