@@ -60,7 +60,20 @@ function loadConfig() {
   try {
     if (fs.existsSync(CONFIG_FILE)) {
       const savedConfig = fs.readJSONSync(CONFIG_FILE);
-      config = { ...DEFAULT_CONFIG, ...savedConfig };
+      config = { 
+        ...DEFAULT_CONFIG, 
+        ...savedConfig,
+        // Ensure environment variables take precedence
+        openai: { ...savedConfig.openai, ...DEFAULT_CONFIG.openai },
+        anthropic: { ...savedConfig.anthropic, ...DEFAULT_CONFIG.anthropic },
+        deepseek: { ...savedConfig.deepseek, ...DEFAULT_CONFIG.deepseek },
+        ollama: { ...savedConfig.ollama, ...DEFAULT_CONFIG.ollama },
+        minimax: { ...savedConfig.minimax, ...DEFAULT_CONFIG.minimax },
+        kimi: { ...savedConfig.kimi, ...DEFAULT_CONFIG.kimi },
+        qwen: { ...savedConfig.qwen, ...DEFAULT_CONFIG.qwen },
+        ERNIE: { ...savedConfig.ERNIE, ...DEFAULT_CONFIG.ERNIE },
+        zhipu: { ...savedConfig.zhipu, ...DEFAULT_CONFIG.zhipu }
+      };
     } else {
       config = DEFAULT_CONFIG;
       saveConfig();

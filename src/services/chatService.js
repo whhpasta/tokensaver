@@ -188,11 +188,12 @@ async function callOllama(context, config) {
 async function callMinimax(context, config) {
   const axios = require('axios');
   
-  const response = await axios.post('https://api.minimax.chat/v1/text/chatcompletion', {
+  const response = await axios.post('https://api.minimax.chat/v1/chat/completions', {
     model: config.minimax.model,
     messages: [{ role: 'user', content: context }],
     temperature: 0.7,
-    max_tokens: 1024
+    max_tokens: 1024,
+    stream: false
   }, {
     headers: {
       'Authorization': `Bearer ${config.minimax.apiKey}`,
@@ -200,7 +201,15 @@ async function callMinimax(context, config) {
     }
   });
   
-  return response.data.choices[0].message.content;
+  if (response.data && response.data.choices && response.data.choices.length > 0) {
+    let content = response.data.choices[0].message.content;
+    // Remove <think>...</think> tags
+    content = content.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+    // Remove Markdown bold format (**text**)
+    content = content.replace(/\*\*(.*?)\*\*/g, '$1');
+    return content;
+  }
+  throw new Error('Invalid response format from Minimax API');
 }
 
 async function callKimi(context, config) {
@@ -282,5 +291,14 @@ async function callZhipu(context, config) {
 }
 
 module.exports = {
-  chatCommand
+  chatCommand,
+  callOpenAI,
+  callAnthropic,
+  callDeepSeek,
+  callOllama,
+  callMinimax,
+  callKimi,
+  callQwen,
+  callERNIE,
+  callZhipu
 };
